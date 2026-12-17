@@ -2,7 +2,20 @@
   {
     "id": 1,
     "name": "Alex",
-    "email": "alex@mail.com",
-    "projects": []
+    "email": null,
+    "projects": [
+      {
+        "title": "CLI Tool",
+        "description": "",
+        "due_date": null,
+        "tasks": [
+          {
+            "title": "Implement add-task",
+            "status": "complete",
+            "assigned_to": null
+          }
+        ]
+      }
+    ]
   }
 ]
