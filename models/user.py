@@ -1,4 +1,5 @@
 from models.person import Person
+from models.project import Project
 
 
 class User(Person):
@@ -17,6 +18,23 @@ class User(Person):
         if any(p.title.lower() == project.title.lower() for p in self.projects):
             raise ValueError(f"Project '{project.title}' already exists.")
         self.projects.append(project)
+
+    def to_dict(self):
+        """Return the user as a dictionary for saving to JSON."""
+        return {
+            "id": self.id,
+            "name": self.name,
+            "email": self.email,
+            "projects": [p.to_dict() for p in self.projects],
+        }
+
+    @classmethod
+    def from_dict(cls, data):
+        """Rebuild a user and their projects from a saved dictionary."""
+        user = cls(data["name"], data["email"], data["id"])
+        for item in data["projects"]:
+            user.add_project(Project.from_dict(item))
+        return user
 
     def __str__(self):
         return f"[{self.id}] {self.name} ({self.email or 'no email'})"
