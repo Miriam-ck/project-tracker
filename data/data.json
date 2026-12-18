@@ -13,6 +13,11 @@
             "title": "Implement add-task",
             "status": "complete",
             "assigned_to": null
+          },
+          {
+            "title": "Write tests",
+            "status": "pending",
+            "assigned_to": "Alex"
           }
         ]
       }
