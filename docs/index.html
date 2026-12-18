@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project Tracker CLI</title>
+<style>
+  :root { --bg:#fff; --fg:#1d2330; --muted:#5b6475; --card:#f3f5f9; --accent:#2457d6; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#12151c; --fg:#e8ebf2; --muted:#a0a8b8; --card:#1c212c; --accent:#7ea2ff; }
+  }
+  body { font-family: system-ui, sans-serif; background:var(--bg); color:var(--fg);
+         max-width:760px; margin:0 auto; padding:2rem 1.25rem; line-height:1.6; }
+  h1 { margin-bottom:.25rem; }
+  p.sub { color:var(--muted); margin-top:0; }
+  pre { background:var(--card); padding:1rem; border-radius:8px; overflow-x:auto; font-size:.9rem; }
+  a { color:var(--accent); }
+  ul { padding-left:1.2rem; }
+</style>
+</head>
+<body>
+<h1>Project Tracker CLI</h1>
+<p class="sub">A Python command-line tool for managing users, projects and tasks.</p>
+<p><a href="https://github.com/Miriam-ck/project-tracker">View the source on GitHub</a></p>
+
+<h2>Features</h2>
+<ul>
+  <li>Users own many projects; projects hold many tasks and track their contributors.</li>
+  <li>argparse subcommands with built-in help and clear error messages.</li>
+  <li>Data saved to a local JSON file.</li>
+  <li>Tables displayed with the <code>rich</code> package.</li>
+  <li>Unit tests with pytest.</li>
+</ul>
+
+<h2>Install</h2>
+<pre>git clone https://github.com/Miriam-ck/project-tracker.git
+cd project-tracker
+pipenv install --dev</pre>
+
+<h2>Example session</h2>
+<pre>$ pipenv run python main.py add-user --name "Alex"
+Added user Alex.
+
+$ pipenv run python main.py add-project --user "Alex" --title "CLI Tool"
+Added project CLI Tool for Alex.
+
+$ pipenv run python main.py add-task --project "CLI Tool" --title "Write tests" --assign "Alex"
+Added task Write tests.
+
+$ pipenv run python main.py list-projects
+┏━━━━━━━━━━┳━━━━━━━┳━━━━━┳━━━━━━━┳━━━━━━━━━━━━━━┓
+┃ Project  ┃ Owner ┃ Due ┃ Tasks ┃ Contributors ┃
+┡━━━━━━━━━━╇━━━━━━━╇━━━━━╇━━━━━━━╇━━━━━━━━━━━━━━┩
+│ CLI Tool │ Alex  │ -   │ 1     │ Alex         │
+└──────────┴───────┴─────┴───────┴──────────────┘</pre>
+
+<h2>Commands</h2>
+<pre>add-user  list-users  add-project  list-projects
+add-task  list-tasks  assign-task  complete-task</pre>
+</body>
+</html>
